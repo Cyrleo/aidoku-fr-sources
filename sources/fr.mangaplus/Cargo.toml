@@ -1,0 +1,15 @@
+[package]
+name = "fr_mangaplus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+aidoku.workspace = true
+common = { path = "../../common" }
+hashbrown.workspace = true
+prost.workspace = true
+uuid.workspace = true

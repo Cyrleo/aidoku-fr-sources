@@ -8,6 +8,9 @@ members = [
     "sources/fr.animesama",
     "sources/fr.scanmanga",
     "sources/fr.toonaki",
+    "sources/fr.phenixscans",
+    "sources/fr.webtoon",
+    "sources/fr.mangaplus",
 ]
 
 [workspace.package]
@@ -18,9 +21,12 @@ license = "MIT"
 [workspace.dependencies]
 aidoku = { git = "https://github.com/Aidoku/aidoku-rs.git", rev = "ae6485e3c14ecd1fd5497d170eae884c68d04a87", features = ["json"] }
 base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+hashbrown = "0.16"
 miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+prost = { version = "0.14", default-features = false, features = ["derive"] }
 serde = { version = "1.0", default-features = false, features = ["derive", "alloc"] }
 serde_json = { version = "1.0", default-features = false, features = ["alloc"] }
+uuid = { version = "1.23", default-features = false }
 
 [profile.release]
 panic = "abort"

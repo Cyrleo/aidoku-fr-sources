@@ -1,0 +1,28 @@
+[
+  {
+    "type": "group",
+    "title": "Affichage & Langues",
+    "items": [
+      {
+        "type": "select",
+        "key": "imageQuality",
+        "title": "Qualité des images",
+        "values": ["high", "super_high", "low"],
+        "titles": ["Haute", "Très haute", "Basse"],
+        "default": "high"
+      },
+      {
+        "type": "switch",
+        "key": "splitPages",
+        "title": "Découper les doubles pages",
+        "default": false
+      },
+      {
+        "type": "switch",
+        "key": "includeEnglish",
+        "title": "Inclure aussi les titres anglais",
+        "default": false
+      }
+    ]
+  }
+]

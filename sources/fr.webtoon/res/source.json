@@ -1,0 +1,19 @@
+{
+  "info": {
+    "id": "fr.webtoon",
+    "name": "WEBTOON FR",
+    "version": 1,
+    "urls": [
+      "https://www.webtoons.com",
+      "https://m.webtoons.com"
+    ],
+    "contentRating": 0,
+    "languages": ["fr"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "popular", "name": "Populaires" },
+    { "id": "latest", "name": "Dernières mises à jour" },
+    { "id": "top", "name": "Top" }
+  ]
+}

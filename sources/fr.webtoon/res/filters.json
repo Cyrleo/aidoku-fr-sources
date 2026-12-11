@@ -1,0 +1,43 @@
+[
+  {
+    "id": "sort",
+    "title": "Trier par",
+    "type": "sort",
+    "canAscend": false,
+    "options": ["Populaire", "J'aime", "Date"]
+  },
+  {
+    "id": "genre",
+    "title": "Genre",
+    "type": "select",
+    "isGenre": true,
+    "options": [
+      "Tous",
+      "Drame",
+      "Fantasy",
+      "Comédie",
+      "Action",
+      "Tranche de vie",
+      "Romance",
+      "Super-héros",
+      "Thriller",
+      "Sport",
+      "SF",
+      "Horreur"
+    ],
+    "ids": [
+      "",
+      "DRAMA",
+      "FANTASY",
+      "COMEDY",
+      "ACTION",
+      "SLICE_OF_LIFE",
+      "ROMANCE",
+      "SUPER_HERO",
+      "THRILLER",
+      "SPORTS",
+      "SF",
+      "HORROR"
+    ]
+  }
+]

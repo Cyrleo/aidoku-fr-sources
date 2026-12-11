@@ -1,0 +1,19 @@
+{
+  "info": {
+    "id": "fr.phenixscans",
+    "name": "PhenixScans",
+    "version": 1,
+    "urls": [
+      "https://phenix-scans.co",
+      "https://phenix-scans.com",
+      "https://phenixscans.fr"
+    ],
+    "contentRating": 1,
+    "languages": ["fr"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "popular", "name": "Top Séries" },
+    { "id": "latest", "name": "Dernières sorties" }
+  ]
+}
