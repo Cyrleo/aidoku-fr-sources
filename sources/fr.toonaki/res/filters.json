@@ -1,0 +1,41 @@
+[
+  {
+    "id": "origine",
+    "title": "Origine",
+    "type": "select",
+    "options": ["Toutes", "Manhwa", "Manga", "Manhua"],
+    "ids": ["", "manhwa", "manga", "manhua"]
+  },
+  {
+    "id": "genre",
+    "title": "Genre",
+    "type": "select",
+    "isGenre": true,
+    "options": [
+      "Tous",
+      "Action",
+      "Comédie",
+      "Drame",
+      "Fantaisie",
+      "Horreur",
+      "Isekai",
+      "Mystère",
+      "Romance",
+      "Sci-Fi",
+      "Tranche de vie"
+    ],
+    "ids": [
+      "",
+      "action",
+      "comedie",
+      "drame",
+      "fantaisie",
+      "horreur",
+      "isekai",
+      "mystere",
+      "romance",
+      "sci-fi",
+      "tranche-de-vie"
+    ]
+  }
+]

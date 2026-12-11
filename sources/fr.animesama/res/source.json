@@ -1,0 +1,15 @@
+{
+  "info": {
+    "id": "fr.animesama",
+    "name": "Anime-Sama",
+    "version": 1,
+    "url": "https://anime-sama.to",
+    "contentRating": 1,
+    "languages": ["fr"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "latest", "name": "Derniers ajouts Scans" },
+    { "id": "popular", "name": "Catalogue Scans" }
+  ]
+}
