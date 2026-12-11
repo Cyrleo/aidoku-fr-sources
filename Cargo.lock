@@ -162,6 +162,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "fr_mangascantrad"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+]
+
+[[package]]
 name = "fr_mangasorigines"
 version = "0.1.0"
 dependencies = [

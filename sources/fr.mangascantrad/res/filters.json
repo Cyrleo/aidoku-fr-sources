@@ -1,0 +1,56 @@
+[
+  {
+    "type": "sort",
+    "id": "sort",
+    "title": "Trier par",
+    "canAscend": false,
+    "options": [
+      "Dernières mises à jour",
+      "Populaires",
+      "Nouveautés",
+      "Note",
+      "A-Z"
+    ],
+    "default": {
+      "index": 0,
+      "ascending": false
+    }
+  },
+  {
+    "type": "select",
+    "id": "genre",
+    "title": "Genre",
+    "options": [
+      "Tous",
+      "Action",
+      "Arts Martiaux",
+      "Aventure",
+      "Combat",
+      "Comédie",
+      "Drame",
+      "Fantasy",
+      "Isekai",
+      "Romance",
+      "Seinen",
+      "Shonen",
+      "Surnaturel",
+      "Webtoons"
+    ],
+    "ids": [
+      "",
+      "action",
+      "arts-martiaux",
+      "aventure",
+      "combat",
+      "comedie",
+      "drame",
+      "fantasy",
+      "isekai",
+      "romance",
+      "seinen",
+      "shonen",
+      "surnaturel",
+      "webtoons"
+    ]
+  }
+]

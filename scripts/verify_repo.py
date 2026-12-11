@@ -10,8 +10,9 @@ import zipfile
 import zlib
 
 EXPECTED_SOURCES = (
-    "fr.animesama", "fr.lelscan", "fr.mangaplus", "fr.mangasorigines",
-    "fr.phenixscans", "fr.scanmanga", "fr.sushiscan", "fr.toonaki", "fr.webtoon",
+    "fr.animesama", "fr.lelscan", "fr.mangaplus", "fr.mangascantrad",
+    "fr.mangasorigines", "fr.phenixscans", "fr.scanmanga", "fr.sushiscan",
+    "fr.toonaki", "fr.webtoon",
 )
 EXPECTED_ICON_SIZE = 128
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"

@@ -11,6 +11,7 @@ members = [
     "sources/fr.phenixscans",
     "sources/fr.webtoon",
     "sources/fr.mangaplus",
+    "sources/fr.mangascantrad",
 ]
 
 [workspace.package]

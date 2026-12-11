@@ -41,6 +41,19 @@
       "minAppVersion": "0.7.0"
     },
     {
+      "id": "fr.mangascantrad",
+      "name": "Manga-Scantrad",
+      "version": 1,
+      "iconURL": "icons/fr.mangascantrad-v1.png",
+      "downloadURL": "sources/fr.mangascantrad-v1.aix",
+      "languages": [
+        "fr"
+      ],
+      "contentRating": 1,
+      "baseURL": "https://manga-scantrad.com",
+      "minAppVersion": "0.7.0"
+    },
+    {
       "id": "fr.mangasorigines",
       "name": "Mangas-Origines",
       "version": 1,

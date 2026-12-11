@@ -1,0 +1,16 @@
+{
+  "info": {
+    "id": "fr.mangascantrad",
+    "name": "Manga-Scantrad",
+    "version": 1,
+    "url": "https://manga-scantrad.com",
+    "contentRating": 1,
+    "languages": ["fr"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "latest", "name": "Dernières mises à jour" },
+    { "id": "popular", "name": "Populaires" },
+    { "id": "new", "name": "Nouveautés" }
+  ]
+}

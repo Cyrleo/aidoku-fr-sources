@@ -6,13 +6,13 @@ Dépôt complet d'extensions francophones pour **Aidoku 0.7+** (`aidoku-rs` v0.3
 
 - `Cargo.toml` : workspace Rust (édition 2024) regroupant le crate partagé et les 9 sources.
 - [common/](common/) : boîte à outils `no_std` factorisée (client HTTP avec gestion Cloudflare 403/503, dates françaises relatives et calendaires, thèmes WordPress MangaThemesia / Origines et Laravel FuzzyDoodle, normalisation de chapitres et métadonnées).
-- `sources/fr.*` : 9 crates indépendants compilables en `.wasm` autonome avec manifeste `res/source.json`, icône `res/icon.png` (128x128 opaque), filtres/réglages, tests sur échantillons réels et documentation technique.
+- `sources/fr.*` : 10 crates indépendants compilables en `.wasm` autonome avec manifeste `res/source.json`, icône `res/icon.png` (128x128 opaque), filtres/réglages, tests sur échantillons réels et documentation technique.
 - [scripts/generate_icons.py](scripts/generate_icons.py) : génération déterministe des icônes PNG 128x128 (stdlib Python).
 - [scripts/build_repo.sh](scripts/build_repo.sh) : compilation release de chaque source avec isolation des `.wasm` dans `target/wasm32-unknown-unknown/release/`, vérification via `aidoku verify`, puis génération de `public/` via `aidoku build`.
 - [scripts/verify_repo.py](scripts/verify_repo.py) : contrôle d'intégrité complet (JSON minifié, correspondance `index.json`/`Payload/source.json`, unicité SHA-256 des 9 `main.wasm`, dimensions/opacité PNG et présence des ressources).
 - `public/` : dépôt prêt à héberger (`index.min.json`, `index.json`, `icons/`, `sources/`).
 
-## État des 9 sources francophones
+## État des 10 sources francophones
 
 | ID | Site / Domaine actif | Stack technique | État réseau & Contournements | Doc |
 | :--- | :--- | :--- | :--- | :--- |
@@ -25,6 +25,7 @@ Dépôt complet d'extensions francophones pour **Aidoku 0.7+** (`aidoku-rs` v0.3
 | `fr.phenixscans` | PhenixScans (`https://phenix-scans.co`, `.com`, `phenixscans.fr`) | API REST JSON (`/api/front/*`) | `.fr`/`.co` NXDOMAIN et `.com` redirigé lors de l'audit ; URLs `baseUrl` et `apiBaseUrl` configurables dans les réglages Aidoku | [README](sources/fr.phenixscans/README.md) |
 | `fr.webtoon` | WEBTOON FR (`https://www.webtoons.com/fr/` + `m.webtoons.com/api/v1`) | Catalogue HTML + API mobile épisodes | Actif ; `Referer: https://www.webtoons.com/` injecté pour `webtoon-phinf.pstatic.net` | [README](sources/fr.webtoon/README.md) |
 | `fr.mangaplus` | MANGA Plus FR (`https://mangaplus.shueisha.co.jp`) | API Protobuf officielle (`prost`, `jumpg-webapi.tokyo-cdn.com`) | Actif ; filtrage FR par défaut, `Session-Token` UUID v4 et déchiffrement XOR natif (`includeEnglish`, qualité, découpe) | [README](sources/fr.mangaplus/README.md) |
+| `fr.mangascantrad` | Manga-Scantrad (`https://manga-scantrad.com`) | WordPress Madara (`POST /ajax/chapters/`, `data-mst-reader-src`) | Actif en HTTP 200 ; pagination catalogue et chapitres AJAX | [README](sources/fr.mangascantrad/README.md) |
 
 ## Prérequis, tests et compilation
 

@@ -19,6 +19,7 @@ SOURCES=(
   fr.animesama
   fr.lelscan
   fr.mangaplus
+  fr.mangascantrad
   fr.mangasorigines
   fr.phenixscans
   fr.scanmanga
