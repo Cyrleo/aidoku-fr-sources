@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sort",
+    "title": "Trier par",
+    "type": "sort",
+    "canAscend": false,
+    "options": ["Mis à jour", "Populaire", "A-Z"]
+  },
+  {
+    "id": "status",
+    "title": "Statut",
+    "type": "select",
+    "options": ["Tous", "En cours", "Terminé", "En pause"],
+    "ids": ["", "Ongoing", "Completed", "Hiatus"]
+  },
+  {
+    "id": "type",
+    "title": "Type",
+    "type": "select",
+    "options": ["Tous", "Manga", "Manhwa", "Manhua"],
+    "ids": ["", "Manga", "Manhwa", "Manhua"]
+  }
+]

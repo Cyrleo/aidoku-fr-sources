@@ -1,0 +1,25 @@
+[
+  {
+    "type": "group",
+    "title": "Domaine & API (miroir actif)",
+    "footer": "PhenixScans change régulièrement de domaine (.fr / .com / .co). Renseignez ici le domaine et l'URL API actifs sans recompiler l'extension.",
+    "items": [
+      {
+        "type": "text",
+        "key": "baseUrl",
+        "title": "URL du site",
+        "placeholder": "https://phenix-scans.co",
+        "default": "https://phenix-scans.co",
+        "autocorrectionDisabled": true
+      },
+      {
+        "type": "text",
+        "key": "apiBaseUrl",
+        "title": "URL de l'API",
+        "placeholder": "https://api.phenix-scans.co/api",
+        "default": "https://api.phenix-scans.co/api",
+        "autocorrectionDisabled": true
+      }
+    ]
+  }
+]
