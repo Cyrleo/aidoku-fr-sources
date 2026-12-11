@@ -1,0 +1,16 @@
+{
+  "info": {
+    "id": "fr.sushiscan",
+    "name": "SushiScan",
+    "version": 1,
+    "url": "https://sushiscan.net",
+    "contentRating": 1,
+    "languages": ["fr"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "popular", "name": "Populaires" },
+    { "id": "update", "name": "Dernières mises à jour" },
+    { "id": "latest", "name": "Nouveautés" }
+  ]
+}

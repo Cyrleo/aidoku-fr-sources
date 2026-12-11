@@ -1,0 +1,15 @@
+{
+  "info": {
+    "id": "fr.mangasorigines",
+    "name": "Mangas-Origines",
+    "version": 1,
+    "url": "https://mangas-origines.fr",
+    "contentRating": 1,
+    "languages": ["fr"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "populaire", "name": "Populaires" },
+    { "id": "recents", "name": "Dernières mises à jour" }
+  ]
+}

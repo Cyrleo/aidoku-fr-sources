@@ -2,6 +2,9 @@
 resolver = "3"
 members = [
     "common",
+    "sources/fr.sushiscan",
+    "sources/fr.mangasorigines",
+    "sources/fr.lelscan",
 ]
 
 [workspace.package]
