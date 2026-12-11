@@ -28,9 +28,21 @@ fn img_attr(img: &Element) -> Option<String> {
         .filter(|s| !s.is_empty() && !s.starts_with("data:"))
 }
 
+fn card_from_link(link: &Element) -> Option<Manga> {
+    let href = link.attr("href")?;
+    let img = link.select_first("img");
+    let title = link
+        .select_first("strong.title, p.subj")
+        .and_then(|el| el.text())
+        .or_else(|| img.as_ref().and_then(|i| i.attr("alt")))
+        .unwrap_or_default();
+    build_card_manga(&href, &title, img.and_then(|i| img_attr(&i)))
+}
+
 fn parse_genres_doc(doc: &Document, genre_filter: Option<&str>) -> MangaPageResult {
     let mut entries: Vec<Manga> = Vec::new();
-    if let Some(links) = doc.select("a.link._genre_title_a, ul.card_lst li a") {
+    if let Some(links) = doc.select("a.link._genre_title_a, ul.webtoon_list li a, ul.card_lst li a")
+    {
         for link in links {
             if let Some(wanted) = genre_filter
                 && let Some(actual) = link.attr("data-genre")
@@ -38,17 +50,7 @@ fn parse_genres_doc(doc: &Document, genre_filter: Option<&str>) -> MangaPageResu
             {
                 continue;
             }
-            let Some(href) = link.attr("href") else {
-                continue;
-            };
-            let img = link.select_first("img");
-            let title = link
-                .select_first("p.subj")
-                .and_then(|p| p.text())
-                .or_else(|| img.as_ref().and_then(|i| i.attr("alt")))
-                .unwrap_or_default();
-            let cover = img.and_then(|i| img_attr(&i));
-            if let Some(card) = build_card_manga(&href, &title, cover)
+            if let Some(card) = card_from_link(&link)
                 && !entries.iter().any(|existing| existing.key == card.key)
             {
                 entries.push(card);
@@ -70,21 +72,8 @@ pub fn fetch_search_manga_list(
         let url = build_search_url(q, page);
         let doc = send_html(get_request(&url, Some(BASE_URL))?, SITE_NAME)?;
         let entries = doc
-            .select("ul.card_lst li a")
-            .map(|links| {
-                links
-                    .filter_map(|a| {
-                        let href = a.attr("href")?;
-                        let img = a.select_first("img");
-                        let title = a
-                            .select_first("p.subj")
-                            .and_then(|p| p.text())
-                            .or_else(|| img.as_ref().and_then(|i| i.attr("alt")))
-                            .unwrap_or_default();
-                        build_card_manga(&href, &title, img.and_then(|i| img_attr(&i)))
-                    })
-                    .collect()
-            })
+            .select("ul.webtoon_list li a, ul.card_lst li a")
+            .map(|links| links.filter_map(|a| card_from_link(&a)).collect())
             .unwrap_or_default();
         let has_next_page = doc.select_first(".paginate a.pg_next").is_some();
         return Ok(MangaPageResult {
