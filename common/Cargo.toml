@@ -6,5 +6,8 @@ license.workspace = true
 
 [dependencies]
 aidoku.workspace = true
+hashbrown.workspace = true
+prost.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+uuid.workspace = true

@@ -16,8 +16,16 @@ WASM_RELEASE_DIR="$REPO_ROOT/target/wasm32-unknown-unknown/release"
 REPO_NAME="${AIDOKU_REPO_NAME:-Aidoku FR Sources}"
 
 SOURCES=(
+  en.atsumaru
+  en.mangadex
+  en.mangakatana
+  en.mangaplus
+  en.weebcentral
   fr.animesama
+  fr.astralmanga
+  fr.fmteam
   fr.lelscan
+  fr.mangadex
   fr.mangaplus
   fr.mangascantrad
   fr.mangasorigines

@@ -1,6 +1,6 @@
 //! Top-level and catalog Prost Protobuf models for MANGA Plus API responses.
 
-pub use crate::detail_models::{
+pub use super::detail_models::{
     ChapterListGroup, MangaPage, MangaPlusChapter, MangaPlusPage, MangaViewer, TitleDetailView,
 };
 

@@ -1,0 +1,14 @@
+{
+  "info": {
+    "id": "fr.astralmanga",
+    "name": "Astral Manga",
+    "version": 1,
+    "url": "https://astral-manga.fr",
+    "contentRating": 1,
+    "languages": ["fr"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "Catalogue", "name": "Catalogue" }
+  ]
+}

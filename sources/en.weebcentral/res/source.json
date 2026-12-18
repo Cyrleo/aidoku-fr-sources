@@ -1,0 +1,16 @@
+{
+  "info": {
+    "id": "en.weebcentral",
+    "name": "Weeb Central",
+    "version": 1,
+    "url": "https://weebcentral.com",
+    "contentRating": 1,
+    "languages": ["en"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "Popular", "name": "Most Popular" },
+    { "id": "Latest", "name": "Latest Updates" },
+    { "id": "Alphabetical", "name": "Alphabetical" }
+  ]
+}

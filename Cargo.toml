@@ -2,16 +2,24 @@
 resolver = "3"
 members = [
     "common",
-    "sources/fr.sushiscan",
-    "sources/fr.mangasorigines",
-    "sources/fr.lelscan",
+    "sources/en.atsumaru",
+    "sources/en.mangadex",
+    "sources/en.mangakatana",
+    "sources/en.mangaplus",
+    "sources/en.weebcentral",
     "sources/fr.animesama",
-    "sources/fr.scanmanga",
-    "sources/fr.toonaki",
-    "sources/fr.phenixscans",
-    "sources/fr.webtoon",
+    "sources/fr.astralmanga",
+    "sources/fr.fmteam",
+    "sources/fr.lelscan",
+    "sources/fr.mangadex",
     "sources/fr.mangaplus",
     "sources/fr.mangascantrad",
+    "sources/fr.mangasorigines",
+    "sources/fr.phenixscans",
+    "sources/fr.scanmanga",
+    "sources/fr.sushiscan",
+    "sources/fr.toonaki",
+    "sources/fr.webtoon",
 ]
 
 [workspace.package]

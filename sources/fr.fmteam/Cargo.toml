@@ -1,0 +1,15 @@
+[package]
+name = "fr_fmteam"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+aidoku.workspace = true
+common = { path = "../../common" }
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,7 +1,7 @@
 //! Aidoku HTTP and Protobuf adapter for MANGA Plus FR.
 
-use crate::crypto::{generate_session_token, matches_language, paginate_titles};
-use crate::models::{BASE_URL, Language, MangaPlusResponse, SuccessResult, Title};
+use super::crypto::{generate_session_token, matches_language_for, paginate_titles};
+use super::models::{BASE_URL, Language, MangaPlusResponse, SuccessResult, Title};
 use aidoku::{
     AidokuError, Chapter, Manga, MangaPageResult, Page, PageContent, PageContext, Result,
     alloc::{
@@ -12,7 +12,7 @@ use aidoku::{
     },
     imports::{defaults::defaults_get, net::Request, std::current_date},
 };
-use common::{
+use crate::{
     constants::{DEFAULT_ACCEPT_JSON, DESKTOP_USER_AGENT},
     http::send_checked,
 };
@@ -40,7 +40,7 @@ fn split_pages_setting() -> &'static str {
     }
 }
 
-pub fn api_request(url: &str) -> Result<SuccessResult> {
+pub fn api_request(url: &str, site_name: &str) -> Result<SuccessResult> {
     let token = generate_session_token(current_date() as u64);
     let req = Request::get(url)?
         .header("User-Agent", DESKTOP_USER_AGENT)
@@ -49,20 +49,24 @@ pub fn api_request(url: &str) -> Result<SuccessResult> {
         .header("Origin", BASE_URL)
         .header("Referer", &format!("{BASE_URL}/"))
         .header("Session-Token", &token);
-    let response = send_checked(req, SITE_NAME)?;
+    let response = send_checked(req, site_name)?;
     let bytes = response.get_data()?;
     MangaPlusResponse::decode_bytes(&bytes)?.into_success("Échec de la requête MANGA Plus")
 }
 
-pub fn fetch_search_titles(query: Option<String>) -> Result<Vec<Title>> {
-    let include_en = include_english_setting();
+pub fn fetch_search_titles(
+    query: Option<String>,
+    primary_lang: Language,
+    site_name: &str,
+) -> Result<Vec<Title>> {
+    let include_en = primary_lang != Language::English && include_english_setting();
     let trimmed_q = query.as_deref().map(str::trim).unwrap_or("");
 
     if let Some(title_id) = trimmed_q.strip_prefix("id:") {
         let url = format!("{WEB_API_URL}/title_detailV3?title_id={title_id}&clang=eng");
-        let res = api_request(&url)?;
+        let res = api_request(&url, site_name)?;
         if let Some(details) = res.title_detail_view {
-            if matches_language(&details.title, include_en) {
+            if matches_language_for(&details.title, primary_lang, include_en) {
                 return Ok(vec![details.title]);
             }
             return Ok(Vec::new());
@@ -70,7 +74,7 @@ pub fn fetch_search_titles(query: Option<String>) -> Result<Vec<Title>> {
     }
 
     let url = format!("{WEB_API_URL}/title_list/all_v3?type=serializing&lang=eng&clang=eng");
-    let res = api_request(&url)?;
+    let res = api_request(&url, site_name)?;
     let Some(all_titles) = res.all_titles_view_v3 else {
         return Err(AidokuError::message(
             "Impossible de charger le catalogue MANGA Plus.",
@@ -81,7 +85,7 @@ pub fn fetch_search_titles(query: Option<String>) -> Result<Vec<Title>> {
         .titles
         .into_iter()
         .map(|entry| entry.title)
-        .filter(|title| matches_language(title, include_en))
+        .filter(|title| matches_language_for(title, primary_lang, include_en))
         .collect();
 
     if trimmed_q.is_empty() {
@@ -101,14 +105,18 @@ pub fn fetch_search_titles(query: Option<String>) -> Result<Vec<Title>> {
         .collect())
 }
 
-pub fn fetch_listing_titles(listing_id: &str) -> Result<Vec<Title>> {
-    let include_en = include_english_setting();
+pub fn fetch_listing_titles(
+    listing_id: &str,
+    primary_lang: Language,
+    site_name: &str,
+) -> Result<Vec<Title>> {
+    let include_en = primary_lang != Language::English && include_english_setting();
     let mut seen = HashSet::new();
 
     match listing_id {
         "Updates" => {
             let url = format!("{WEB_API_URL}/web/web_homeV4?lang=eng&clang=eng");
-            let view = api_request(&url)?
+            let view = api_request(&url, site_name)?
                 .web_home_view
                 .ok_or_else(|| AidokuError::message("Impossible de charger les sorties."))?;
             Ok(view
@@ -116,20 +124,20 @@ pub fn fetch_listing_titles(listing_id: &str) -> Result<Vec<Title>> {
                 .into_iter()
                 .flat_map(|g| g.titles)
                 .filter_map(|t| t.into_title())
-                .filter(|t| matches_language(t, include_en))
+                .filter(|t| matches_language_for(t, primary_lang, include_en))
                 .filter(|t| seen.insert(t.title_id))
                 .collect())
         }
         "Ranking" => {
             let url = format!("{WEB_API_URL}/title_list/rankingV2?lang=eng&type=hottest&clang=eng");
-            let view = api_request(&url)?
+            let view = api_request(&url, site_name)?
                 .title_ranking_view
                 .ok_or_else(|| AidokuError::message("Impossible de charger le classement."))?;
             Ok(view
                 .ranked_titles
                 .into_iter()
                 .flat_map(|g| g.titles)
-                .filter(|t| matches_language(t, include_en))
+                .filter(|t| matches_language_for(t, primary_lang, include_en))
                 .filter(|t| seen.insert(t.title_id))
                 .collect())
         }
@@ -141,9 +149,10 @@ pub fn fetch_manga_update(
     mut manga: Manga,
     needs_details: bool,
     needs_chapters: bool,
+    site_name: &str,
 ) -> Result<Manga> {
     let url = format!("{WEB_API_URL}/title_detailV3?title_id={}&clang=eng", manga.key);
-    let details = api_request(&url)?
+    let details = api_request(&url, site_name)?
         .title_detail_view
         .ok_or_else(|| AidokuError::message("Détails MANGA Plus introuvables."))?;
 
@@ -171,14 +180,14 @@ pub fn fetch_manga_update(
     Ok(manga)
 }
 
-pub fn fetch_page_list(chapter: Chapter) -> Result<Vec<Page>> {
+pub fn fetch_page_list(chapter: Chapter, site_name: &str) -> Result<Vec<Page>> {
     let url = format!(
         "{WEB_API_URL}/manga_viewer_v3?chapter_id={}&split={}&img_quality={}&clang=eng",
         chapter.key,
         split_pages_setting(),
         image_quality_setting()
     );
-    let viewer = api_request(&url)?
+    let viewer = api_request(&url, site_name)?
         .manga_viewer
         .ok_or_else(|| AidokuError::message("Lecteur MANGA Plus introuvable."))?;
 

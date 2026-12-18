@@ -84,8 +84,11 @@ name = "common"
 version = "0.1.0"
 dependencies = [
  "aidoku",
+ "hashbrown",
+ "prost",
  "serde",
  "serde_json",
+ "uuid",
 ]
 
 [[package]]
@@ -111,6 +114,49 @@ name = "embedded-io"
 version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
+
+[[package]]
+name = "en_atsumaru"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "en_mangadex"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+ "serde_json",
+]
+
+[[package]]
+name = "en_mangakatana"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+]
+
+[[package]]
+name = "en_mangaplus"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+]
+
+[[package]]
+name = "en_weebcentral"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+]
 
 [[package]]
 name = "equivalent"
@@ -143,7 +189,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "fr_astralmanga"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+]
+
+[[package]]
+name = "fr_fmteam"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+ "serde_json",
+]
+
+[[package]]
 name = "fr_lelscan"
+version = "0.1.0"
+dependencies = [
+ "aidoku",
+ "common",
+]
+
+[[package]]
+name = "fr_mangadex"
 version = "0.1.0"
 dependencies = [
  "aidoku",
