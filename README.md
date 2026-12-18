@@ -4,9 +4,9 @@ Dépôt complet d'extensions francophones pour **Aidoku 0.7+** (`aidoku-rs` v0.3
 
 ## Architecture du monorepo
 
-- `Cargo.toml` : workspace Rust (édition 2024) regroupant le crate partagé et les 9 sources.
-- [common/](common/) : boîte à outils `no_std` factorisée (client HTTP avec gestion Cloudflare 403/503, dates françaises relatives et calendaires, thèmes WordPress MangaThemesia / Origines et Laravel FuzzyDoodle, normalisation de chapitres et métadonnées).
-- `sources/fr.*` : 10 crates indépendants compilables en `.wasm` autonome avec manifeste `res/source.json`, icône `res/icon.png` (128x128 opaque), filtres/réglages, tests sur échantillons réels et documentation technique.
+- `Cargo.toml` : workspace Rust (édition 2024) regroupant le crate partagé et les 18 sources (13 FR + 5 EN).
+- [common/](common/) : boîte à outils `no_std` factorisée (client HTTP avec gestion Cloudflare 403/503, dates françaises relatives et calendaires, thèmes WordPress MangaThemesia / Origines, Laravel FuzzyDoodle, PizzaReader, MangaDex v5, MANGA Plus Protobuf, normalisation de chapitres et métadonnées).
+- `sources/{fr,en}.*` : 18 crates indépendants compilables en `.wasm` autonome avec manifeste `res/source.json`, icône `res/icon.png` (128x128 opaque), filtres/réglages, tests sur échantillons réels et documentation technique.
 - [scripts/generate_icons.py](scripts/generate_icons.py) : génération déterministe des icônes PNG 128x128 (stdlib Python).
 - [scripts/build_repo.sh](scripts/build_repo.sh) : compilation release de chaque source avec isolation des `.wasm` dans `target/wasm32-unknown-unknown/release/`, vérification via `aidoku verify`, puis génération de `public/` via `aidoku build`.
 - [scripts/verify_repo.py](scripts/verify_repo.py) : contrôle d'intégrité complet (JSON minifié, correspondance `index.json`/`Payload/source.json`, unicité SHA-256 des 9 `main.wasm`, dimensions/opacité PNG et présence des ressources).
@@ -26,6 +26,25 @@ Dépôt complet d'extensions francophones pour **Aidoku 0.7+** (`aidoku-rs` v0.3
 | `fr.webtoon` | WEBTOON FR (`https://www.webtoons.com/fr/` + `m.webtoons.com/api/v1`) | Catalogue HTML + API mobile épisodes | Actif ; `Referer: https://www.webtoons.com/` injecté pour `webtoon-phinf.pstatic.net` | [README](sources/fr.webtoon/README.md) |
 | `fr.mangaplus` | MANGA Plus FR (`https://mangaplus.shueisha.co.jp`) | API Protobuf officielle (`prost`, `jumpg-webapi.tokyo-cdn.com`) | Actif ; filtrage FR par défaut, `Session-Token` UUID v4 et déchiffrement XOR natif (`includeEnglish`, qualité, découpe) | [README](sources/fr.mangaplus/README.md) |
 | `fr.mangascantrad` | Manga-Scantrad (`https://manga-scantrad.com`) | WordPress Madara (`POST /ajax/chapters/`, `data-mst-reader-src`) | Actif en HTTP 200 ; pagination catalogue et chapitres AJAX | [README](sources/fr.mangascantrad/README.md) |
+| `fr.mangadex` | MangaDex FR (`https://mangadex.org`) | API REST v5 (`api.mangadex.org`, `translatedLanguage[]=fr`) | Actif via User-Agent client (`aidoku-fr-sources/0.1`) | [README](sources/fr.mangadex/README.md) |
+| `fr.fmteam` | FMTeam (`https://fmteam.fr`) | PizzaReader JSON API (`/api/comics`, `/api/read/...`) | Actif en HTTP 200 ; `Referer` requis | [README](sources/fr.fmteam/README.md) |
+| `fr.astralmanga` | Astral Manga (`https://astral-manga.fr`) | Next.js SSR HTML (`/catalog`, `/manga/<uuid>`) | Actif en HTTP 200 ; CDN `cdn.astral-manga.fr` | [README](sources/fr.astralmanga/README.md) |
+
+## État des 5 sources anglophones (EN)
+
+| ID | Site / Domaine actif | Stack technique | État réseau & Contournements | Doc |
+| :--- | :--- | :--- | :--- | :--- |
+| `en.mangadex` | MangaDex (`https://mangadex.org`) | API REST v5 (`api.mangadex.org`, `translatedLanguage[]=en`) | Actif via User-Agent client (`aidoku-fr-sources/0.1`) | [README](sources/en.mangadex/README.md) |
+| `en.mangaplus` | MANGA Plus (`https://mangaplus.shueisha.co.jp`) | API Protobuf officielle (`common::themes::mangaplus`) | Actif ; filtrage `Language::English` et déchiffrement XOR | [README](sources/en.mangaplus/README.md) |
+| `en.weebcentral` | Weeb Central (`https://weebcentral.com`) | HTMX HTML (`/search/data`, `/full-chapter-list`, `/images`) | Actif en HTTP 200 avec `User-Agent` desktop | [README](sources/en.weebcentral/README.md) |
+| `en.atsumaru` | Atsumaru (`https://atsu.moe`) | Typesense + JSON API (`/collections/manga/documents/search`, `/api/manga/page`, `/api/read/chapter`) | Actif en HTTP 200 | [README](sources/en.atsumaru/README.md) |
+| `en.mangakatana` | MangaKatana (`https://mangakatana.com`) | HTML + tableau JS `thzq` | Actif en HTTP 200 | [README](sources/en.mangakatana/README.md) |
+
+## Audit de faisabilité — Sites non intégrés (AID-007)
+
+- **Fermés / injoignables (3)** : `Comick` (`api.comick.io` / `api.comick.fun` HTTP 000), `Bato.to` (`bato.to` / `xbato.com` redirigés vers `coda-cj.jp/closed.html`), `MangaKawaii` (`mangakawaii.io` HTTP 410 sans nouvelle URL).
+- **Bloqués par challenge Cloudflare (6)** : `MangaDot` (`mangadot.net`), `MangaFire` (`mangafire.to`), `Comix` (`comix.to`), `JapScan` (`japscan.foo`), `ToonFR` (`toonfr.com`), `Raijin Scans` (`aniverse.fr/manga`).
+- **Plateformes légales payantes / DRM / SPA (3)** : `Mangas.io` (abonnement requis), `ONO` (`ono.live` SPA/freemium), `Manga Nova` (`manga-nova.com` abonnement/freemium).
 
 ## Prérequis, tests et compilation
 

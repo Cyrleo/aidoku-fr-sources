@@ -1,0 +1,16 @@
+{
+  "info": {
+    "id": "en.atsumaru",
+    "name": "Atsumaru",
+    "version": 1,
+    "url": "https://atsu.moe",
+    "contentRating": 1,
+    "languages": ["en"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "Popular", "name": "Popular" },
+    { "id": "Trending", "name": "Trending" },
+    { "id": "Latest", "name": "Latest" }
+  ]
+}

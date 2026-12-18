@@ -1,6 +1,6 @@
 //! Pure XOR image decryption, Session-Token UUID generation, language filtering, and pagination.
 
-use crate::models::{BASE_URL, Language, Title};
+use super::models::{BASE_URL, Language, Title};
 use aidoku::{
     DeepLinkResult, Manga, MangaPageResult,
     alloc::{
@@ -48,14 +48,23 @@ pub fn generate_session_token(mut seed: u64) -> String {
         .to_string()
 }
 
-/// Filters MANGA Plus titles to French (`Language::French`), optionally allowing English.
-pub fn matches_language(title: &Title, include_english: bool) -> bool {
+/// Filters MANGA Plus titles by primary language, optionally allowing English fallback.
+pub fn matches_language_for(
+    title: &Title,
+    primary: Language,
+    include_english_fallback: bool,
+) -> bool {
     match title.language() {
-        Some(Language::French) => true,
-        Some(Language::English) => include_english,
+        Some(lang) if lang == primary => true,
+        Some(Language::English) => include_english_fallback,
         None => true,
         Some(_) => false,
     }
+}
+
+/// Filters MANGA Plus titles to French (`Language::French`), optionally allowing English.
+pub fn matches_language(title: &Title, include_english: bool) -> bool {
+    matches_language_for(title, Language::French, include_english)
 }
 
 /// Paginates cached MANGA Plus directory titles into an Aidoku [MangaPageResult].

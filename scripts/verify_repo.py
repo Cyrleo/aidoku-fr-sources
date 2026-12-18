@@ -10,7 +10,9 @@ import zipfile
 import zlib
 
 EXPECTED_SOURCES = (
-    "fr.animesama", "fr.lelscan", "fr.mangaplus", "fr.mangascantrad",
+    "en.atsumaru", "en.mangadex", "en.mangakatana", "en.mangaplus",
+    "en.weebcentral", "fr.animesama", "fr.astralmanga", "fr.fmteam",
+    "fr.lelscan", "fr.mangadex", "fr.mangaplus", "fr.mangascantrad",
     "fr.mangasorigines", "fr.phenixscans", "fr.scanmanga", "fr.sushiscan",
     "fr.toonaki", "fr.webtoon",
 )

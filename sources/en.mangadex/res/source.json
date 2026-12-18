@@ -1,0 +1,16 @@
+{
+  "info": {
+    "id": "en.mangadex",
+    "name": "MangaDex",
+    "version": 1,
+    "url": "https://mangadex.org",
+    "contentRating": 1,
+    "languages": ["en"],
+    "minAppVersion": "0.7.0"
+  },
+  "listings": [
+    { "id": "Popular", "name": "Popular" },
+    { "id": "Latest", "name": "Latest Updates" },
+    { "id": "Rating", "name": "Top Rated" }
+  ]
+}

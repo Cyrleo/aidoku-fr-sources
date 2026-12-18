@@ -2,10 +2,7 @@
 
 extern crate alloc;
 
-pub mod client;
-pub mod crypto;
-pub mod detail_models;
-pub mod models;
+pub use common::themes::mangaplus::{client, crypto, detail_models, models};
 
 use aidoku::{
     AidokuError, Chapter, DeepLinkHandler, DeepLinkResult, FilterValue, ImageRequestProvider,
@@ -17,7 +14,9 @@ use aidoku::{
 };
 use common::http::image_request;
 use core::cell::RefCell;
-use models::{BASE_URL, Title};
+use models::{BASE_URL, Language, Title};
+
+const SITE_NAME: &str = "MANGA Plus FR";
 
 #[derive(Default)]
 struct MangaPlusFr {
@@ -36,7 +35,7 @@ impl Source for MangaPlusFr {
         _filters: Vec<FilterValue>,
     ) -> Result<MangaPageResult> {
         if page <= 1 {
-            let titles = client::fetch_search_titles(query)?;
+            let titles = client::fetch_search_titles(query, Language::French, SITE_NAME)?;
             *self.directory.borrow_mut() = titles;
         }
         Ok(client::page_result(&self.directory.borrow(), page))
@@ -48,18 +47,18 @@ impl Source for MangaPlusFr {
         needs_details: bool,
         needs_chapters: bool,
     ) -> Result<Manga> {
-        client::fetch_manga_update(manga, needs_details, needs_chapters)
+        client::fetch_manga_update(manga, needs_details, needs_chapters, SITE_NAME)
     }
 
     fn get_page_list(&self, _manga: Manga, chapter: Chapter) -> Result<Vec<Page>> {
-        client::fetch_page_list(chapter)
+        client::fetch_page_list(chapter, SITE_NAME)
     }
 }
 
 impl ListingProvider for MangaPlusFr {
     fn get_manga_list(&self, listing: Listing, page: i32) -> Result<MangaPageResult> {
         if page <= 1 {
-            let titles = client::fetch_listing_titles(&listing.id)?;
+            let titles = client::fetch_listing_titles(&listing.id, Language::French, SITE_NAME)?;
             *self.directory.borrow_mut() = titles;
         }
         Ok(client::page_result(&self.directory.borrow(), page))

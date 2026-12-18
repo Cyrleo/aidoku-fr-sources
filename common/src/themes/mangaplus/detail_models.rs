@@ -1,6 +1,6 @@
 //! Detail, chapter, and viewer Protobuf models for MANGA Plus API responses.
 
-use crate::models::{BASE_URL, Title};
+use super::models::{BASE_URL, Title};
 use aidoku::{
     Chapter, ContentRating, Manga, MangaStatus, Viewer,
     alloc::{
@@ -9,7 +9,7 @@ use aidoku::{
         vec::Vec,
     },
 };
-use common::chapter::parse_chapter_number;
+use crate::chapter::parse_chapter_number;
 use prost::Message;
 
 #[derive(Clone, PartialEq, Message)]
